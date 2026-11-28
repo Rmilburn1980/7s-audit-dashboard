@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>7S to Success | Workplace Organisation Audit Dashboard</title>
+<title>7S Audit Review</title>
 <meta name="description" content="Workplace organisation audit covering Sort, Set, Shine, Standardize, Sustain, Safety and Spirit.">
-<meta property="og:title" content="7S to Success | Workplace Organisation Audit Dashboard">
+<meta property="og:title" content="7S Audit Review">
 <meta property="og:description" content="Workplace organisation audit covering Sort, Set, Shine, Standardize, Sustain, Safety and Spirit.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rmilburn1980.github.io/7s-audit-dashboard/">
@@ -131,7 +131,7 @@
   @media (max-width:900px){ .chart-row-3{grid-template-columns:1fr 1fr;} }
   @media (max-width:600px){ .chart-row-3{grid-template-columns:1fr;} }
   .chart-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;}
-  .chart-card h3{margin:0 0 12px;font-size:1rem;}
+  .chart-card h2,.chart-card h3{margin:0 0 12px;font-size:1rem;}
   .chart-wrap{position:relative;height:300px;}
 
   .s-band{
@@ -158,7 +158,7 @@
     display:flex;align-items:center;justify-content:center;
     flex-shrink:0;
   }
-  .s-head h3{margin:0;font-size:1.05rem;}
+  .s-head h2,.s-head h3{margin:0;font-size:1.05rem;}
   .s-head .tagline{font-size:0.82rem;opacity:0.9;margin-top:2px;}
   .s-head .score-pill{
     background:rgba(255,255,255,0.22);
@@ -491,10 +491,10 @@
 })();
 </script>
 </head>
-<body><a href="https://rmilburn1980.github.io/" style="display:block;padding:10px 20px;background:#11192B;border-bottom:1px solid #2A3A52;color:#00D9C0;font-size:14px;font-weight:600;text-decoration:none;">&larr; Back to portfolio hub</a>
+<body><nav aria-label="Portfolio"><a href="https://rmilburn1980.github.io/" style="display:block;padding:10px 20px;background:#11192B;border-bottom:1px solid #2A3A52;color:#00D9C0;font-size:14px;font-weight:600;text-decoration:none;">&larr; Back to portfolio hub</a></nav>
 
 <header>
-  <h1>🏭 7S to Success</h1>
+  <h1><span aria-hidden="true">🏭 </span>7S to Success</h1>
   <p>Workplace Organisation Audit Dashboard — Sort · Set · Shine · Standardize · Sustain · Safety · Spirit</p>
 </header>
 
@@ -517,17 +517,17 @@
 
     <div class="chart-row">
       <div class="chart-card">
-        <h3>Latest Audit — Score by S</h3>
+        <h2>Latest Audit — Score by S</h2>
         <div class="chart-wrap"><canvas id="radarChart"></canvas></div>
       </div>
       <div class="chart-card">
-        <h3>Overall Score Trend</h3>
+        <h2>Overall Score Trend</h2>
         <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
       </div>
     </div>
 
     <div class="chart-card">
-      <h3>Latest vs Previous Audit — by S</h3>
+      <h2>Latest vs Previous Audit — by S</h2>
       <div class="chart-wrap"><canvas id="compareChart"></canvas></div>
     </div>
   </section>
@@ -564,13 +564,13 @@
   <!-- HISTORY -->
   <section id="history" class="view">
     <div class="chart-card" style="margin-bottom:18px;">
-      <h3>Score Distribution — All Saved Audits</h3>
+      <h2>Score Distribution — All Saved Audits</h2>
       <div class="chart-wrap" style="height:240px;"><canvas id="historyHistChart"></canvas></div>
     </div>
 
     <div class="chart-card" style="margin-bottom:18px;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <h3 style="margin:0;">Saved Audits</h3>
+        <h2 style="margin:0;">Saved Audits</h2>
         <div class="btn-row" style="margin-top:0;">
           <button class="btn btn-secondary" id="exportCsvBtn">Export CSV</button>
         </div>
@@ -580,7 +580,7 @@
           <thead>
             <tr>
               <th>Date</th><th>Auditor</th><th>Area</th><th>Score</th>
-              <th></th>
+              <th><span style="position:absolute;left:-9999px">Actions</span></th>
             </tr>
           </thead>
           <tbody id="historyBody"></tbody>
@@ -595,11 +595,11 @@
   <section id="actions" class="view">
     <div class="chart-row" style="margin-bottom:18px;">
       <div class="chart-card">
-        <h3>Assigned vs Unassigned — by S</h3>
+        <h2>Assigned vs Unassigned — by S</h2>
         <div class="chart-wrap"><canvas id="actionsRadarChart"></canvas></div>
       </div>
       <div class="chart-card">
-        <h3>Action Plan Progress</h3>
+        <h2>Action Plan Progress</h2>
         <div class="chart-wrap"><canvas id="actionsProgressChart"></canvas></div>
       </div>
     </div>
@@ -632,7 +632,7 @@
   <!-- SETTINGS -->
   <section id="settings" class="view">
     <div class="chart-card" style="max-width:640px;">
-      <h3>Shared Data Connection</h3>
+      <h2>Shared Data Connection</h2>
       <p style="font-size:0.88rem;color:var(--muted);margin-top:-4px;">
         Connect this dashboard to a shared Google Sheet so every auditor's data lands in one place.
         Leave blank to keep this device's audits local only.
@@ -653,11 +653,14 @@
   </section>
 
 </main>
+<nav aria-label="Related tools" class="rm-related" style="max-width:900px;margin:28px auto 0;padding:0 16px;font:14px/1.5 'Special Gothic',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#c9c8e6"><h2 style="font-size:15px;margin:0 0 8px;color:#f1f5f9">Related tools</h2><ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px"><li style="margin:0"><a href="https://rmilburn1980.github.io/gemba-walk-tracker.html" style="color:#00D9C0;text-decoration:underline">Gemba walk tracker</a></li><li style="margin:0"><a href="https://rmilburn1980.github.io/kaizen-idea-log.html" style="color:#00D9C0;text-decoration:underline">Kaizen and improvement idea log</a></li><li style="margin:0"><a href="https://rmilburn1980.github.io/daily-management-board.html" style="color:#00D9C0;text-decoration:underline">Daily management board</a></li><li style="margin:0"><a href="https://rmilburn1980.github.io/corrective-action-tracker.html" style="color:#00D9C0;text-decoration:underline">Corrective action tracker</a></li><li style="margin:0"><a href="https://rmilburn1980.github.io/#problems" style="color:#00D9C0;text-decoration:underline">Start from the problem</a></li></ul></nav>
 
 
 <footer>7S Audit Dashboard — data is stored locally on this device by default, or in a shared Google Sheet if connected under Settings. Export CSV to back up.<br>Decision support only. It does not replace a competent person's judgement, a formal assessment or your own legal duties, and nothing here is a certification, audit result or proof of compliance. Provided free and as is, without warranty. The 7S score is an internal housekeeping measure, not a certification. If you enter names, your employer is responsible for that data. Use initials or roles, and follow your company's data rules. If you connect a Google Sheet under Settings, entries including auditor and owner names are sent to that sheet, which belongs to the Google account of whoever set up the script. Only do that with your employer's approval.</footer>
 
 <script>
+function ukDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.split("-").reverse().join("/"):(d||"");}
+
 (function(){
   "use strict";
 
@@ -921,7 +924,7 @@
           <div class="s-head" style="background:${s.color};">
             <div class="titlewrap">
               <div class="num">${s.num}</div>
-              <div><h3>${s.name}</h3><div class="tagline">${s.tagline}</div></div>
+              <div><h2>${s.name}</h2><div class="tagline">${s.tagline}</div></div>
             </div>
             <div class="score-pill">${score} / 5</div>
           </div>
@@ -963,7 +966,7 @@
         <div class="titlewrap">
           <div class="num">${s.num}</div>
           <div>
-            <h3>${s.name}</h3>
+            <h2>${s.name}</h2>
             <div class="tagline">${s.tagline}</div>
           </div>
         </div>
@@ -1140,7 +1143,7 @@
       <div class="card stat-card">
         <div class="label">Overall Score</div>
         <div class="value">${latest? overall+"%" : "—"}</div>
-        <div class="sub">${latest? "Latest audit: "+latest.date : "No audits yet"}</div>
+        <div class="sub">${latest? "Latest audit: "+ukDate(latest.date) : "No audits yet"}</div>
       </div>
       <div class="card stat-card">
         <div class="label">Trend</div>
@@ -1155,7 +1158,7 @@
       <div class="card stat-card">
         <div class="label">Audits Logged</div>
         <div class="value">${audits.length}</div>
-        <div class="sub">${audits.length? "First: "+audits[0].date : "Start your first audit"}</div>
+        <div class="sub">${audits.length? "First: "+ukDate(audits[0].date) : "Start your first audit"}</div>
       </div>
     `;
 
@@ -1168,7 +1171,7 @@
       data:{
         labels: S_DEFS.map(s=>s.name),
         datasets:[{
-          label: latest ? `Audit ${latest.date}` : "No data",
+          label: latest ? `Audit ${ukDate(latest.date)}` : "No data",
           data: radarData,
           backgroundColor:"rgba(0,217,192,0.15)",
           borderColor:"#00D9C0",
@@ -1190,7 +1193,7 @@
     trendChartInst = new Chart(trendCtx, {
       type:"line",
       data:{
-        labels: audits.map(a=>a.date),
+        labels: audits.map(a=>ukDate(a.date)),
         datasets:[{
           label:"Overall score (%)",
           data: audits.map(a=>scorePct(a.scores)),
@@ -1214,14 +1217,14 @@
     const datasets = [];
     if(previous){
       datasets.push({
-        label:"Previous ("+previous.date+")",
+        label:"Previous ("+ukDate(previous.date)+")",
         data: S_DEFS.map(s=>Math.round((previous.scores[s.key]/5)*100)),
         backgroundColor:"#5A6B85"
       });
     }
     if(latest){
       datasets.push({
-        label:"Latest ("+latest.date+")",
+        label:"Latest ("+ukDate(latest.date)+")",
         data: S_DEFS.map(s=>Math.round((latest.scores[s.key]/5)*100)),
         backgroundColor: S_DEFS.map(s=>s.color)
       });
@@ -1285,7 +1288,7 @@
       tr.dataset.viewid = a.id;
       tr.style.cursor = "pointer";
       tr.innerHTML = `
-        <td>${a.date}</td>
+        <td>${ukDate(a.date)}</td>
         <td>${a.auditor}</td>
         <td>${a.area}</td>
         <td><span class="badge" style="background:${badgeColor};">${overall}%</span></td>
@@ -1621,13 +1624,13 @@
       const div = document.createElement("div");
       div.className = "action-item" + (act.done? " done":"");
       const metaLine = act.owner
-        ? `Owner: ${act.owner} <button class="link-btn" data-unassign="${act.id}">Unassign</button>${act.due? " · Due "+act.due : ""}`
+        ? `Owner: ${act.owner} <button class="link-btn" data-unassign="${act.id}">Unassign</button>${act.due? " · Due "+ukDate(act.due) : ""}`
         : `<span class="assign-inline">
              <input type="text" placeholder="Assign to..." data-assigninput="${act.id}" style="width:120px;">
              <button class="btn btn-secondary" data-assignbtn="${act.id}" style="padding:4px 10px;font-size:0.76rem;">Assign</button>
-           </span>${act.due? " · Due "+act.due : ""}`;
+           </span>${act.due? " · Due "+ukDate(act.due) : ""}`;
       div.innerHTML = `
-        <input type="checkbox" ${act.done?"checked":""} data-actdone="${act.id}" style="margin-top:3px;">
+        <input type="checkbox" ${act.done?"checked":""} data-actdone="${act.id}" aria-label="Done: ${String(act.title).replace(/"/g,"&quot;")}" style="margin-top:3px;">
         <div class="details">
           <div class="title">
             ${act.sColor? `<span class="chip" style="background:${act.sColor};">S</span>`:""}

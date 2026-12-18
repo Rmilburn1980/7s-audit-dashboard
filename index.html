@@ -396,6 +396,97 @@
   .legend-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
   .legend-chip{display:flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--muted);}
   .legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+
+  /* --- hub header, File and data menu, undo bar --- */
+  header.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px 20px}
+  header.top .hdr-l{min-width:0;flex:1 1 320px}
+  header.top .hdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  header.top nav.hublinks{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+  header.top .hub{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;color:var(--teal);text-decoration:none;font-weight:600;font-size:.9rem}
+  header.top .hub:hover{border-color:var(--teal)}
+  .filemenu{position:relative}
+  .filemenu>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:700;font-size:.88rem;cursor:pointer;list-style:none}
+  .filemenu>summary::-webkit-details-marker{display:none}
+  .filemenu>summary::after{content:"\25BE";font-size:12px}
+  .filemenu[open]>summary::after{content:"\25B4"}
+  .fm-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:40;width:min(380px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.6);text-align:left}
+  .fm-pop .fh{margin:0;color:var(--muted);font-size:.8rem;line-height:1.45}
+  .fm-pop>.btn{text-align:left;width:100%}
+  .fm-pop .btn:disabled{opacity:.45;cursor:not-allowed}
+  .fm-pop hr{border:0;border-top:1px solid var(--line);margin:2px 0;width:100%}
+  .msg{font-size:.86rem}.msg p{margin:4px 0 8px;color:var(--ink)}.msg .err{color:#ff8f8f;font-weight:600}
+  .msg .btns{display:flex;gap:8px;flex-wrap:wrap}
+  .msg:empty{display:none}
+  #undoBar:empty{display:none}
+  #undoBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);padding:8px 10px 8px 16px;border:1px solid var(--teal);border-radius:12px;background:var(--card);box-shadow:0 12px 32px rgba(0,0,0,.6);font-size:.9rem}
+  #undoBar span{flex:1 1 220px;max-width:560px}
+  .btn.small{padding:8px 14px;font-size:.85rem}
+  /* --- 44px targets --- */
+  .btn,.subtab-btn,.example-bar button,.link-btn{min-height:44px}
+  .audit-meta input,.add-action-form input,.assign-inline input,#webAppUrlInput{min-height:44px}
+  .link-btn{padding:0 6px}
+  #historyTable .btn-danger{min-width:44px;min-height:44px}
+  :focus-visible{outline:3px solid #ffd27a!important;outline-offset:2px}
+  /* --- Yes / No answers --- */
+  .item-row{align-items:center}
+  .item-row .it{flex:1;min-width:0}
+  .yn{display:inline-flex;gap:6px;flex:none}
+  .yn button{min-height:44px;min-width:56px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer}
+  .yn button:hover{border-color:var(--muted);color:var(--ink)}
+  .yn button.y[aria-pressed="true"]{background:rgba(0,230,138,.18);border-color:var(--green);color:var(--green)}
+  .yn button.n[aria-pressed="true"]{background:rgba(255,59,92,.16);border-color:var(--red);color:#ff8f8f}
+  .item-row.unans .it::after{content:""}
+  #answered{font-size:.8rem;color:var(--muted);margin-top:2px}
+  .detail-mark.na{background:rgba(139,156,181,.16);color:var(--muted)}
+  #auditMsg{margin:4px 0 8px}
+  /* --- choose actions --- */
+  #pickDlg{box-sizing:border-box;width:min(640px,94vw);max-height:88vh;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+  #pickDlg::backdrop{background:rgba(4,8,16,.72)}
+  #pickDlg h2{margin:0 0 6px;font-size:1.15rem}
+  #pickDlg .pk-note{margin:0 0 12px;color:var(--muted);font-size:.9rem;line-height:1.5}
+  #pickDlg .pk-warn{margin:0 0 12px;padding:10px 12px;border-left:3px solid var(--gold);background:rgba(255,184,0,.08);border-radius:0 8px 8px 0;font-size:.9rem}
+  #pickDlg .pk-warn .btn{margin-top:8px}
+  .pk-tools{display:flex;gap:4px;margin:0 0 6px}
+  .pk-s{margin:0 0 10px;border:1px solid var(--line);border-radius:10px;padding:4px 12px 6px}
+  .pk-s h3{display:flex;align-items:center;gap:8px;margin:6px 0 2px;font-size:.95rem}
+  .pk-s h3 .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .pk-s h3 small{color:var(--muted);font-weight:600}
+  .pk-row{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 0;border-top:1px solid var(--line);cursor:pointer;font-size:.9rem}
+  .pk-s h3+.pk-row{border-top:0}
+  .pk-row input{width:20px;height:20px;flex:none;cursor:pointer}
+  /* --- action groups --- */
+  details.agroup{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.015)}
+  details.agroup>summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px;cursor:pointer;font-weight:700;list-style:none}
+  details.agroup>summary::-webkit-details-marker{display:none}
+  details.agroup>summary::after{content:"\25BE";margin-left:auto;color:var(--muted);font-size:12px}
+  details.agroup[open]>summary::after{content:"\25B4"}
+  details.agroup>summary .dot{width:12px;height:12px;border-radius:50%;flex:none}
+  details.agroup>summary .count{background:var(--line);color:var(--muted);font-size:.75rem;padding:1px 8px;border-radius:999px}
+  details.agroup>.ag-body{padding:0 10px 2px}
+  .donebox{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -6px -10px -10px;flex:none;cursor:pointer}
+  .donebox input{width:20px;height:20px;cursor:pointer;margin:0}
+  .action-item .details{min-width:0}
+  .action-item .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+  .assign-inline input{width:130px}
+  /* --- phone --- */
+  .chart-row>*,.chart-card,.chart-row-3>*{min-width:0}
+  @media (max-width:700px){
+    header.top{padding:16px}
+    header.top .hdr-r{align-items:flex-start;width:100%}
+    header.top nav.hublinks{justify-content:flex-start}
+    .filemenu{position:static}
+    header.top{position:relative}
+    .fm-pop{right:auto;left:16px}
+    nav.tabs{padding:0 8px}
+    nav.tabs.more{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+    .s-body{padding:12px 12px 14px}
+    .yn button{min-width:50px;padding:0 10px}
+    .action-item{padding:10px 10px 10px 6px;gap:8px}
+    .action-item .details{flex:1 1 0}
+    .assign-inline input{width:120px}
+  }
+  @media (max-width:400px){ header.top .hub .lg{display:none} }
+  @media print{ .filemenu,#undoBar,nav.hublinks,nav.tabs,.example-bar{display:none!important} }
 </style>
 <link rel="stylesheet" href="https://rmilburn1980.github.io/theme.css">
 <link rel="stylesheet" href="https://rmilburn1980.github.io/theme-7s.css">
@@ -629,11 +720,28 @@
 })();
 </script>
 </head>
-<body><nav aria-label="Portfolio" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:10px 20px;background:#11192B;border-bottom:1px solid #2A3A52;font-size:14px;font-weight:600;"><a href="https://rmilburn1980.github.io/" style="color:#00D9C0;text-decoration:none;">&larr; Back to portfolio hub</a><a href="https://rmilburn1980.github.io/sqcdp-dashboard/board.html" style="color:#00D9C0;text-decoration:none;">SQCDP production board &rarr;</a></nav>
-
-<header>
-  <h1><span aria-hidden="true">🏭 </span>7S to Success</h1>
-  <p>Workplace Organisation Audit Dashboard — Sort · Set · Shine · Standardize · Sustain · Safety · Spirit</p>
+<body>
+<header class="top">
+  <div class="hdr-l">
+    <h1><span aria-hidden="true">🏭 </span>7S to Success</h1>
+    <p>Workplace Organisation Audit Dashboard — Sort · Set · Shine · Standardize · Sustain · Safety · Spirit</p>
+  </div>
+  <div class="hdr-r">
+    <nav class="hublinks" aria-label="Portfolio"><a class="hub" href="https://rmilburn1980.github.io/sqcdp-dashboard/board.html"><span>SQCDP <span class="lg">production </span>board</span></a><a class="hub" href="https://rmilburn1980.github.io/"><span>Back to <span class="lg">portfolio </span>hub</span></a></nav>
+    <details class="filemenu" id="fileMenu"><summary>File and data</summary>
+      <div class="fm-pop">
+        <p class="fh" id="fmHelp">Your audits and actions are saved only in this browser on this device. Save a backup file to keep a copy you can move or restore.</p>
+        <button class="btn btn-secondary sec" id="fmBackup" type="button">Save a backup (JSON)</button>
+        <button class="btn btn-secondary sec" id="fmLoad" type="button">Load a backup</button>
+        <button class="btn btn-secondary sec" id="fmCsv" type="button">Export audits (CSV)</button>
+        <hr>
+        <button class="btn btn-secondary sec" id="fmExample" type="button">Load the example</button>
+        <button class="btn btn-danger danger" id="fmClear" type="button">Clear all audits and actions</button>
+        <input type="file" id="fmFile" accept="application/json,.json" hidden>
+        <div class="msg" id="fMsg" role="status"></div>
+      </div>
+    </details>
+  </div>
 </header>
 
 <nav class="tabs">
@@ -688,14 +796,16 @@
       <div class="field" style="flex:1;min-width:160px;">
         <label>Live score</label>
         <div id="liveScore" style="font-weight:800;font-size:1.4rem;">0%</div>
+        <div id="answered" aria-live="polite">0 of 35 answered</div>
       </div>
     </div>
 
     <div id="sBands"></div>
 
+    <div class="msg" id="auditMsg" role="status"></div>
     <div class="btn-row">
       <button class="btn btn-primary" id="saveAuditBtn">Save Audit</button>
-      <button class="btn btn-secondary" id="resetAuditBtn">Clear Form</button>
+      <button class="btn btn-secondary sec" id="resetAuditBtn">Clear Form</button>
     </div>
   </section>
 
@@ -710,7 +820,8 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <h2 style="margin:0;">Saved Audits</h2>
         <div class="btn-row" style="margin-top:0;">
-          <button class="btn btn-secondary" id="exportCsvBtn">Export CSV</button>
+          <button class="btn btn-secondary sec" id="exportCsvBtn">Export CSV</button>
+          <span class="msg" id="histMsg" role="status"></span>
         </div>
       </div>
       <div style="margin-top:12px;">
@@ -758,6 +869,7 @@
       <button class="btn btn-primary" id="addActionBtn">Add</button>
     </div>
 
+    <div class="msg" id="actMsg" role="status"></div>
     <div class="subtabs" id="actionSubtabs">
       <button class="subtab-btn active" data-filter="unassigned">Unassigned <span class="count" id="countUnassigned">0</span></button>
       <button class="subtab-btn" data-filter="assigned">Assigned <span class="count" id="countAssigned">0</span></button>
@@ -783,18 +895,27 @@
       </div>
       <div class="btn-row" style="margin-top:0;">
         <button class="btn btn-primary" id="saveSettingsBtn">Save</button>
-        <button class="btn btn-secondary" id="testConnectionBtn">Test Connection</button>
-        <button class="btn btn-secondary" id="syncNowBtn">Sync Now</button>
+        <button class="btn btn-secondary sec" id="testConnectionBtn">Test Connection</button>
+        <button class="btn btn-secondary sec" id="syncNowBtn">Sync Now</button>
       </div>
       <div id="settingsStatus" style="margin-top:14px;font-size:0.88rem;"></div>
     </div>
   </section>
 
 </main>
+<dialog id="pickDlg" aria-labelledby="pickH">
+  <h2 id="pickH">Which misses should become actions?</h2>
+  <div id="pickWarn"></div>
+  <p class="pk-note" id="pickNote"></p>
+  <div class="pk-tools" id="pickTools"><button type="button" class="link-btn" id="pickAll">Tick all</button><button type="button" class="link-btn" id="pickNone">Tick none</button></div>
+  <div id="pickList"></div>
+  <div class="btn-row"><button type="button" class="btn btn-primary" id="pickSave">Save audit</button><button type="button" class="btn btn-secondary sec" id="pickBack">Back to the audit</button></div>
+</dialog>
+<div id="undoBar" role="status" aria-live="polite"></div>
 <nav aria-label="Related tools" class="rm-related" style="max-width:900px;margin:28px auto 0;padding:0 16px;font:14px/1.5 'Special Gothic',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#c9c8e6"><h2 style="font-size:15px;margin:0 0 8px;color:#f1f5f9">Related tools</h2><ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px"><li style="margin:0"><a href="https://rmilburn1980.github.io/gemba-walk-tracker.html" style="color:#00D9C0;text-decoration:underline">Gemba walk tracker</a></li><li style="margin:0"><a href="https://rmilburn1980.github.io/kaizen-idea-log.html" style="color:#00D9C0;text-decoration:underline">Kaizen and improvement idea log</a></li><li style="margin:0"><a href="https://rmilburn1980.github.io/daily-management-board.html" style="color:#00D9C0;text-decoration:underline">Daily management board</a></li><li style="margin:0"><a href="https://rmilburn1980.github.io/sqcdp-dashboard/board.html" style="color:#00D9C0;text-decoration:underline">SQCDP production board</a></li><li style="margin:0"><a href="https://rmilburn1980.github.io/corrective-action-tracker.html" style="color:#00D9C0;text-decoration:underline">Corrective action tracker</a></li><li style="margin:0"><a href="https://rmilburn1980.github.io/#problems" style="color:#00D9C0;text-decoration:underline">Start from the problem</a></li></ul></nav>
 
 
-<footer>7S Audit Dashboard — data is stored locally on this device by default, or in a shared Google Sheet if connected under Settings. Export CSV to back up.<br>Decision support only. It does not replace a competent person's judgement, a formal assessment or your own legal duties, and nothing here is a certification, audit result or proof of compliance. Provided free and as is, without warranty. The 7S score is an internal housekeeping measure, not a certification. If you enter names, your employer is responsible for that data. Use initials or roles, and follow your company's data rules. If you connect a Google Sheet under Settings, entries including auditor and owner names are sent to that sheet, which belongs to the Google account of whoever set up the script. Only do that with your employer's approval.</footer>
+<footer>7S Audit Dashboard — data is stored locally on this device by default, or in a shared Google Sheet if connected under Settings. Use File and data to save a backup.<br>Decision support only. It does not replace a competent person's judgement, a formal assessment or your own legal duties, and nothing here is a certification, audit result or proof of compliance. Provided free and as is, without warranty. The 7S score is an internal housekeeping measure, not a certification. If you enter names, your employer is responsible for that data. Use initials or roles, and follow your company's data rules. If you connect a Google Sheet under Settings, entries including auditor and owner names are sent to that sheet, which belongs to the Google account of whoever set up the script. Only do that with your employer's approval.</footer>
 
 <script>
 function ukDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.split("-").reverse().join("/"):(d||"");}
@@ -1049,11 +1170,12 @@ function ukDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.split("-").reverse
       const note = (audit.notes && audit.notes[s.key]) || "";
       const itemsHtml = s.items.map((txt,i)=>{
         const checked = !!checkedFlags[i];
+        const na = checkedFlags[i] === null;
         return `
           <div class="item-row">
-            <input type="checkbox" ${checked?"checked":""} disabled>
+            <input type="checkbox" ${checked?"checked":""} disabled aria-label="${na?"Not answered":checked?"Yes":"No"}">
             <label>${txt}</label>
-            <span class="detail-mark ${checked?"yes":"no"}">${checked?"&#10003;":"&#10007;"}</span>
+            <span class="detail-mark ${na?"na":checked?"yes":"no"}" title="${na?"Not answered":checked?"Yes":"No"}">${na?"&ndash;":checked?"&#10003;":"&#10007;"}</span>
           </div>
         `;
       }).join("");
@@ -1112,10 +1234,12 @@ function ukDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.split("-").reverse
       </div>
       <div class="s-body">
         ${s.items.map((txt,i)=>`
-          <div class="item-row">
-            <input type="checkbox" id="${s.key}_${i}" data-s="${s.key}">
-            <label for="${s.key}_${i}">${txt}</label>
-            <span class="detail-mark no" data-mark="${s.key}_${i}">&#10007;</span>
+          <div class="item-row unans" data-row="${s.key}_${i}">
+            <span class="it" id="it_${s.key}_${i}">${txt}</span>
+            <span class="yn" role="group" aria-labelledby="it_${s.key}_${i}">
+              <button type="button" class="y" data-ans="${s.key}_${i}" data-v="1" aria-pressed="false">Yes</button>
+              <button type="button" class="n" data-ans="${s.key}_${i}" data-v="0" aria-pressed="false">No</button>
+            </span>
           </div>
         `).join("")}
         <textarea class="notes" data-notes="${s.key}" placeholder="Notes / evidence for ${s.name}..."></textarea>
@@ -1124,58 +1248,182 @@ function ukDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.split("-").reverse
     sBandsEl.appendChild(band);
   });
 
+  // Each item is answered Yes (true), No (false) or not yet (undefined).
+  let ans = {};
+  function paintAnswers(){
+    sBandsEl.querySelectorAll("[data-ans]").forEach(b=>{
+      const v = ans[b.dataset.ans];
+      b.setAttribute("aria-pressed", String(v !== undefined && (b.dataset.v === "1") === v));
+    });
+    sBandsEl.querySelectorAll("[data-row]").forEach(r=> r.classList.toggle("unans", ans[r.dataset.row] === undefined));
+  }
   function currentFormScores(){
     const scores = {};
     S_DEFS.forEach(s=>{
-      const checked = document.querySelectorAll(`input[data-s="${s.key}"]:checked`).length;
-      scores[s.key] = checked;
+      let yes = 0;
+      s.items.forEach((_,i)=>{ if(ans[`${s.key}_${i}`] === true) yes++; });
+      scores[s.key] = yes;
       const pill = document.querySelector(`[data-scorepill="${s.key}"]`);
-      if(pill) pill.textContent = `${checked} / 5`;
-      s.items.forEach((_,i)=>{
-        const cb = document.getElementById(`${s.key}_${i}`);
-        const mark = document.querySelector(`[data-mark="${s.key}_${i}"]`);
-        if(cb && mark){
-          const isChecked = cb.checked;
-          mark.classList.toggle("yes", isChecked);
-          mark.classList.toggle("no", !isChecked);
-          mark.innerHTML = isChecked ? "&#10003;" : "&#10007;";
-        }
-      });
+      if(pill) pill.textContent = `${yes} / 5`;
     });
     return scores;
   }
+  const TOTAL_ITEMS = S_DEFS.reduce((n,s)=>n+s.items.length,0);
+  function answeredCount(){ return Object.keys(ans).filter(k=>ans[k] !== undefined).length; }
 
   function updateLiveScore(){
     const scores = currentFormScores();
     const total = S_DEFS.reduce((sum,s)=>sum+scores[s.key],0);
     const pct = Math.round((total/(S_DEFS.length*5))*100);
     document.getElementById("liveScore").textContent = pct + "%";
+    document.getElementById("answered").textContent = `${answeredCount()} of ${TOTAL_ITEMS} answered`;
   }
-  sBandsEl.addEventListener("change", updateLiveScore);
+  sBandsEl.addEventListener("click", (e)=>{
+    const b = e.target.closest("[data-ans]");
+    if(!b) return;
+    const k = b.dataset.ans, v = b.dataset.v === "1";
+    if(ans[k] === v) delete ans[k]; else ans[k] = v;
+    paintAnswers(); updateLiveScore();
+    document.getElementById("auditMsg").innerHTML = "";
+  });
   updateLiveScore();
 
   document.getElementById("auditDate").valueAsDate = new Date();
 
-  document.getElementById("resetAuditBtn").addEventListener("click", ()=>{
-    document.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.checked=false);
-    document.querySelectorAll('textarea.notes').forEach(t=>t.value="");
+  function formSnapshot(){
+    const notes = {};
+    document.querySelectorAll("textarea.notes[data-notes]").forEach(t=>{ notes[t.dataset.notes] = t.value; });
+    return { ans: Object.assign({}, ans), notes, date: document.getElementById("auditDate").value,
+             auditor: document.getElementById("auditorName").value, area: document.getElementById("areaName").value };
+  }
+  function formHasWork(){
+    const f = formSnapshot();
+    return answeredCount() > 0 || !!f.auditor || !!f.area || Object.values(f.notes).some(v=>v.trim());
+  }
+  function restoreForm(f){
+    ans = Object.assign({}, f.ans);
+    document.querySelectorAll("textarea.notes[data-notes]").forEach(t=>{ t.value = f.notes[t.dataset.notes] || ""; });
+    document.getElementById("auditDate").value = f.date;
+    document.getElementById("auditorName").value = f.auditor;
+    document.getElementById("areaName").value = f.area;
+    paintAnswers(); updateLiveScore();
+  }
+  function clearAuditForm(){
+    ans = {};
+    document.querySelectorAll("textarea.notes[data-notes]").forEach(t=>t.value="");
     document.getElementById("auditorName").value="";
     document.getElementById("areaName").value="";
-    updateLiveScore();
+    document.getElementById("auditMsg").innerHTML = "";
+    paintAnswers(); updateLiveScore();
+  }
+  document.getElementById("resetAuditBtn").addEventListener("click", ()=>{
+    if(!formHasWork()){ clearAuditForm(); return; }
+    const snap = formSnapshot();
+    clearAuditForm();
+    showBar("Form cleared.", "Undo", ()=>restoreForm(snap));
+  });
+
+  function amsg(text, err){
+    const m = document.getElementById("auditMsg"); m.innerHTML = "";
+    const p = document.createElement("p"); p.textContent = text;
+    if(err){ p.className = "err"; p.setAttribute("role","alert"); }
+    m.appendChild(p);
+  }
+
+  // ---------- Choose which misses become actions ----------
+  const pickDlg = document.getElementById("pickDlg");
+  let pickState = null;
+  function pickCount(){ return pickDlg.querySelectorAll("#pickList input:checked").length; }
+  function pickLabel(){
+    const n = pickCount();
+    document.getElementById("pickSave").textContent = n ? `Save audit with ${n} action${n>1?"s":""}` : "Save audit with no actions";
+  }
+  function firstUnanswered(){
+    for(const s of S_DEFS){ for(let i=0;i<s.items.length;i++){ if(ans[`${s.key}_${i}`] === undefined) return `${s.key}_${i}`; } }
+    return null;
+  }
+  function openPick(misses, unanswered){
+    const scores = currentFormScores();
+    const list = document.getElementById("pickList"), warn = document.getElementById("pickWarn");
+    list.innerHTML = ""; warn.innerHTML = "";
+    if(unanswered){
+      const w = document.createElement("div"); w.className = "pk-warn";
+      const p = document.createElement("div");
+      p.textContent = `${unanswered} item${unanswered>1?"s are":" is"} not answered yet. ${unanswered>1?"They count":"It counts"} as not met in the score and ${unanswered>1?"are":"is"} not listed below.`;
+      const go = document.createElement("button"); go.type = "button"; go.className = "btn btn-secondary sec small"; go.textContent = "Go to the first one";
+      go.onclick = ()=>{
+        pickDlg.close();
+        const k = firstUnanswered(); const row = k && sBandsEl.querySelector(`[data-row="${k}"]`);
+        if(row){ row.scrollIntoView({block:"center"}); row.querySelector("button").focus({preventScroll:true}); }
+      };
+      w.appendChild(p); w.appendChild(go); warn.appendChild(w);
+    }
+    const bySKey = {};
+    misses.forEach(m=>{ (bySKey[m.s.key] = bySKey[m.s.key] || []).push(m); });
+    let lowest = null;
+    S_DEFS.forEach(s=>{ if(bySKey[s.key] && (lowest === null || scores[s.key] < scores[lowest.key])) lowest = s; });
+    S_DEFS.forEach(s=>{
+      if(!bySKey[s.key]) return;
+      const box = document.createElement("div"); box.className = "pk-s";
+      const h = document.createElement("h3");
+      h.innerHTML = `<span class="dot" style="background:${s.color}"></span>${s.name} <small>${scores[s.key]} / 5</small>`;
+      box.appendChild(h);
+      bySKey[s.key].forEach(m=>{
+        const lab = document.createElement("label"); lab.className = "pk-row";
+        const cb = document.createElement("input"); cb.type = "checkbox"; cb.value = `${s.key}_${m.i}`;
+        cb.checked = lowest && s.key === lowest.key;
+        const t = document.createElement("span"); t.textContent = m.txt;
+        lab.appendChild(cb); lab.appendChild(t); box.appendChild(lab);
+      });
+      list.appendChild(box);
+    });
+    const note = document.getElementById("pickNote");
+    document.getElementById("pickTools").style.display = misses.length ? "" : "none";
+    note.textContent = misses.length
+      ? `${misses.length} item${misses.length>1?"s were":" was"} answered No. The misses in ${lowest.name}, the lowest-scoring S, are ticked. Tick any others you want to act on now; the rest stay on the audit record.`
+      : "No items were answered No, so there are no actions to create.";
+    pickState = true;
+    pickLabel();
+    pickDlg.showModal();
+    const first = list.querySelector("input");
+    (first || document.getElementById("pickSave")).focus();
+  }
+  document.getElementById("pickList").addEventListener("change", pickLabel);
+  document.getElementById("pickAll").addEventListener("click", ()=>{ pickDlg.querySelectorAll("#pickList input").forEach(c=>c.checked=true); pickLabel(); });
+  document.getElementById("pickNone").addEventListener("click", ()=>{ pickDlg.querySelectorAll("#pickList input").forEach(c=>c.checked=false); pickLabel(); });
+  document.getElementById("pickBack").addEventListener("click", ()=>{ pickDlg.close(); document.getElementById("saveAuditBtn").focus(); });
+  document.getElementById("pickSave").addEventListener("click", ()=>{
+    const chosen = new Set([...pickDlg.querySelectorAll("#pickList input:checked")].map(c=>c.value));
+    pickDlg.close();
+    saveAudit(chosen);
   });
 
   document.getElementById("saveAuditBtn").addEventListener("click", ()=>{
+    const date = document.getElementById("auditDate").value;
+    if(!date){ amsg("Set the audit date first.", true); document.getElementById("auditDate").focus(); return; }
+    document.getElementById("auditMsg").innerHTML = "";
+    const misses = [];
+    let unanswered = 0;
+    S_DEFS.forEach(s=> s.items.forEach((txt,i)=>{
+      const v = ans[`${s.key}_${i}`];
+      if(v === false) misses.push({ s, i, txt });
+      else if(v === undefined) unanswered++;
+    }));
+    if(!misses.length && !unanswered){ saveAudit(new Set()); return; }
+    openPick(misses, unanswered);
+  });
+
+  function saveAudit(chosen){
     dropExample();
     const date = document.getElementById("auditDate").value;
-    if(!date){ alert("Please set an audit date."); return; }
     const scores = currentFormScores();
     const notes = {};
     S_DEFS.forEach(s=>{ notes[s.key] = document.querySelector(`[data-notes="${s.key}"]`).value; });
     const items = {};
     S_DEFS.forEach(s=>{
       items[s.key] = s.items.map((_,i)=>{
-        const cb = document.getElementById(`${s.key}_${i}`);
-        return !!(cb && cb.checked);
+        const v = ans[`${s.key}_${i}`];
+        return v === undefined ? null : v;
       });
     });
 
@@ -1189,12 +1437,11 @@ function ukDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.split("-").reverse
       items: items
     };
 
-    // Build suggested actions for any unchecked item
+    // Actions only for the misses the auditor chose
     const suggestedActions = [];
     S_DEFS.forEach(s=>{
       s.items.forEach((txt,i)=>{
-        const cb = document.getElementById(`${s.key}_${i}`);
-        if(cb && !cb.checked){
+        if(chosen.has(`${s.key}_${i}`)){
           suggestedActions.push({
             id: "act_" + Date.now() + "_" + s.key + i,
             sourceKey: `${audit.id}_${s.key}_${i}`,
@@ -1225,28 +1472,37 @@ function ukDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.split("-").reverse
       saveActionsLocal(actions);
     }
 
+    const nAct = suggestedActions.length;
+    const withActs = nAct ? ` with ${nAct} action${nAct>1?"s":""}` : "";
+    function undoLocal(){
+      audits = audits.filter(a=>a.id!==audit.id);
+      const keys = new Set(suggestedActions.map(a=>a.id));
+      actions = actions.filter(a=>!keys.has(a.id));
+      saveAuditsLocal(audits); saveActionsLocal(actions);
+      renderCurrent();
+    }
     if(url){
       remotePost({ action:"saveAudit", audit: audit, suggestedActions: suggestedActions }).then(result=>{
         saveBtn.disabled = false;
         saveBtn.textContent = "Save Audit";
+        clearAuditForm();
+        document.querySelector('nav.tabs button[data-view="dashboard"]').click();
         if(applyRemoteResult(result)){
-          alert("Audit saved to the shared sheet.");
+          showBar(`Audit saved to the shared sheet${withActs}.`);
         } else {
           finishLocalSave();
-          alert("Could not reach the shared sheet — audit saved locally on this device only. Check the Settings tab, then use Sync Now once you're back online.");
+          showBar(`Could not reach the shared sheet, so the audit${withActs} is saved on this device only. Check Settings, then use Sync Now once you are back online.`);
         }
-        document.getElementById("resetAuditBtn").click();
-        document.querySelector('nav.tabs button[data-view="dashboard"]').click();
       });
     } else {
       finishLocalSave();
       saveBtn.disabled = false;
       saveBtn.textContent = "Save Audit";
-      alert("Audit saved on this device.");
-      document.getElementById("resetAuditBtn").click();
+      clearAuditForm();
       document.querySelector('nav.tabs button[data-view="dashboard"]').click();
+      showBar(`Audit saved on this device${withActs}.`, "Undo", undoLocal);
     }
-  });
+  }
 
   // ---------- Dashboard rendering ----------
   let radarChartInst=null, trendChartInst=null, compareChartInst=null;
@@ -1430,7 +1686,7 @@ function ukDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.split("-").reverse
         <td>${a.auditor}</td>
         <td>${a.area}</td>
         <td><span class="badge" style="background:${badgeColor};">${overall}%</span></td>
-        <td><button class="btn btn-danger" data-del="${a.id}" title="Delete audit" style="padding:6px 9px;font-size:0.85rem;line-height:1;white-space:nowrap;">&#10005;</button></td>
+        <td><button class="btn btn-danger danger" data-del="${a.id}" title="Delete audit" aria-label="Delete the audit of ${ukDate(a.date)}" style="padding:6px 9px;font-size:0.85rem;line-height:1;white-space:nowrap;">&#10005;</button></td>
       `;
       tr.addEventListener("click", (e)=>{
         if(e.target.closest("[data-del]")) return;
@@ -1444,18 +1700,29 @@ function ukDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.split("-").reverse
     body.querySelectorAll("[data-del]").forEach(btn=>{
       btn.addEventListener("click", (e)=>{
         e.stopPropagation();
-        if(!confirm("Delete this audit? This cannot be undone.")) return;
         const id = btn.getAttribute("data-del");
+        const gone = audits.find(a=>a.id===id);
+        if(!gone) return;
+        const label = `Audit of ${ukDate(gone.date)}${gone.area && gone.area!=="—" ? " ("+gone.area+")" : ""} deleted.`;
         const url = getWebAppUrl();
         if(url){
           remotePost({ action:"deleteAudit", id }).then(result=>{
             applyRemoteResult(result);
-            renderHistory(); renderDashboard();
+            renderHistory();
+            showBar(label, "Undo", ()=>{
+              remotePost({ action:"saveAudit", audit: gone, suggestedActions: [] }).then(r=>{ applyRemoteResult(r); renderCurrent(); });
+            });
           });
         } else {
           audits = audits.filter(a=>a.id!==id);
           saveAuditsLocal(audits);
-          renderHistory(); renderDashboard();
+          renderHistory();
+          showBar(label, "Undo", ()=>{
+            audits.push(gone);
+            audits.sort((a,b)=> new Date(a.date) - new Date(b.date));
+            saveAuditsLocal(audits);
+            renderCurrent();
+          });
         }
       });
     });
@@ -1558,7 +1825,11 @@ function ukDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.split("-").reverse
   }
 
   document.getElementById("exportCsvBtn").addEventListener("click", ()=>{
-    if(audits.length===0){ alert("No audits to export."); return; }
+    const hm = document.getElementById("histMsg"); hm.textContent = "";
+    if(!exportCsv()) hm.textContent = "There are no audits to export yet.";
+  });
+  function exportCsv(){
+    if(audits.length===0) return false;
     const header = ["Date","Auditor","Area","Overall %", ...S_DEFS.map(s=>s.name+" (/5)"), ...S_DEFS.map(s=>s.name+" notes")];
     const rows = audits.map(a=>{
       const overall = scorePct(a.scores);
@@ -1576,10 +1847,12 @@ function ukDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.split("-").reverse
     link.download = "7S_audit_history.csv";
     link.click();
     URL.revokeObjectURL(url2);
-  });
+    return true;
+  }
 
   // ---------- Actions ----------
   let actionFilter = "unassigned";
+  const grpOpen = {};
 
   document.getElementById("actionSubtabs").addEventListener("click", (e)=>{
     const btn = e.target.closest(".subtab-btn");
@@ -1758,17 +2031,37 @@ function ukDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.split("-").reverse
     }
     emptyEl.style.display="none";
 
+    const groups = S_DEFS.map(s=>({ key:s.key, name:s.name, color:s.color, items:[] }));
+    const other = { key:"other", name:"Added by hand", color:"#8B9CB5", items:[] };
     filtered.slice().reverse().forEach(act=>{
+      const g = groups.find(x=>x.key===actionSKey(act)) || other;
+      g.items.push(act);
+    });
+    const shown = groups.concat([other]).filter(g=>g.items.length);
+    shown.forEach((g,gi)=>{
+      const gkey = actionFilter + ":" + g.key;
+      const det = document.createElement("details");
+      det.className = "agroup";
+      det.open = gkey in grpOpen ? grpOpen[gkey] : (filtered.length <= 12 || gi === 0);
+      det.addEventListener("toggle", ()=>{ grpOpen[gkey] = det.open; });
+      const sum = document.createElement("summary");
+      sum.innerHTML = `<span class="dot" style="background:${g.color}"></span>${g.name} <span class="count">${g.items.length}</span>`;
+      const body = document.createElement("div"); body.className = "ag-body";
+      det.appendChild(sum); det.appendChild(body); listEl.appendChild(det);
+      g.items.forEach(act=> body.appendChild(actionEl(act)));
+    });
+
+    function actionEl(act){
       const div = document.createElement("div");
       div.className = "action-item" + (act.done? " done":"");
       const metaLine = act.owner
         ? `Owner: ${act.owner} <button class="link-btn" data-unassign="${act.id}">Unassign</button>${act.due? " · Due "+ukDate(act.due) : ""}`
         : `<span class="assign-inline">
              <input type="text" placeholder="Assign to..." data-assigninput="${act.id}" style="width:120px;">
-             <button class="btn btn-secondary" data-assignbtn="${act.id}" style="padding:4px 10px;font-size:0.76rem;">Assign</button>
+             <button class="btn btn-secondary sec" data-assignbtn="${act.id}" style="padding:4px 10px;font-size:0.76rem;">Assign</button>
            </span>${act.due? " · Due "+ukDate(act.due) : ""}`;
       div.innerHTML = `
-        <input type="checkbox" ${act.done?"checked":""} data-actdone="${act.id}" aria-label="Done: ${String(act.title).replace(/"/g,"&quot;")}" style="margin-top:3px;">
+        <label class="donebox"><input type="checkbox" ${act.done?"checked":""} data-actdone="${act.id}" aria-label="Done: ${String(act.title).replace(/"/g,"&quot;")}"></label>
         <div class="details">
           <div class="title">
             ${act.sColor? `<span class="chip" style="background:${act.sColor};">S</span>`:""}
@@ -1776,10 +2069,10 @@ function ukDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.split("-").reverse
           </div>
           <div class="meta">${metaLine}</div>
         </div>
-        <button class="btn btn-danger" data-actdel="${act.id}" style="padding:5px 10px;font-size:0.78rem;">Remove</button>
+        <button class="btn btn-danger danger" data-actdel="${act.id}" style="padding:5px 10px;font-size:0.78rem;">Remove</button>
       `;
-      listEl.appendChild(div);
-    });
+      return div;
+    }
 
     function setOwner(id, owner){
       const url = getWebAppUrl();
@@ -1839,16 +2132,28 @@ function ukDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.split("-").reverse
     listEl.querySelectorAll("[data-actdel]").forEach(btn=>{
       btn.addEventListener("click", ()=>{
         const id = btn.getAttribute("data-actdel");
+        const at = actions.findIndex(a=>a.id===id);
+        if(at < 0) return;
+        const gone = actions[at];
+        const label = `Action removed: ${String(gone.title).replace(/^\[[^\]]+\]\s*/,"")}`;
         const url = getWebAppUrl();
         if(url){
           remotePost({ action:"deleteAction", id }).then(result=>{
             applyRemoteResult(result);
             renderActions();
+            showBar(label, "Undo", ()=>{
+              remotePost({ action:"addAction", item: gone }).then(r=>{ applyRemoteResult(r); renderCurrent(); });
+            });
           });
         } else {
-          actions = actions.filter(a=>a.id!==id);
+          actions.splice(at, 1);
           saveActionsLocal(actions);
           renderActions();
+          showBar(label, "Undo", ()=>{
+            actions.splice(Math.min(at, actions.length), 0, gone);
+            saveActionsLocal(actions);
+            renderCurrent();
+          });
         }
       });
     });
@@ -1857,7 +2162,12 @@ function ukDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.split("-").reverse
   document.getElementById("addActionBtn").addEventListener("click", ()=>{
     dropExample();
     const title = document.getElementById("actTitle").value.trim();
-    if(!title){ alert("Enter an action description."); return; }
+    const am = document.getElementById("actMsg"); am.innerHTML = "";
+    if(!title){
+      const p = document.createElement("p"); p.className = "err"; p.setAttribute("role","alert");
+      p.textContent = "Describe the action first."; am.appendChild(p);
+      document.getElementById("actTitle").focus(); return;
+    }
     const item = {
       id: "act_" + Date.now(),
       sourceKey: null,
@@ -1940,6 +2250,164 @@ function ukDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.split("-").reverse
       status.style.color = "#00E68A";
     });
   });
+
+  // ---------- Undo bar ----------
+  let barFn = null;
+  function hideBar(){ barFn = null; document.getElementById("undoBar").innerHTML = ""; }
+  function showBar(text, label, fn){
+    const u = document.getElementById("undoBar"); barFn = fn || null; u.innerHTML = "";
+    const sp = document.createElement("span"); sp.textContent = text; u.appendChild(sp);
+    let first = null;
+    if(label && fn){
+      first = document.createElement("button"); first.type = "button"; first.className = "btn btn-secondary sec small"; first.textContent = label;
+      first.onclick = ()=>{ const g = barFn; hideBar(); if(g) g(); };
+      u.appendChild(first);
+    }
+    const x = document.createElement("button"); x.type = "button"; x.className = "btn btn-secondary sec small"; x.textContent = "Dismiss"; x.onclick = hideBar;
+    u.appendChild(x);
+    (first || x).focus({ preventScroll:true });
+  }
+  function activeView(){ const v = document.querySelector("section.view.active"); return v ? v.id : "dashboard"; }
+  function renderCurrent(){
+    const v = activeView();
+    if(v === "dashboard") renderDashboard();
+    if(v === "history") renderHistory();
+    if(v === "actions") renderActions();
+  }
+
+  // ---------- File and data ----------
+  const fileMenu = document.getElementById("fileMenu");
+  function ownAudits(){ return audits.filter(a=>!a.example); }
+  function ownActions(){ return actions.filter(a=>!a.example); }
+  function hasOwnWork(){ return ownAudits().length > 0 || ownActions().length > 0; }
+  function todayStr(){ const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+  function backup(){
+    const data = { app:"7s-audit-dashboard", version:1, saved:new Date().toISOString(), audits:ownAudits(), actions:ownActions() };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type:"application/json" });
+    const u = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = u; a.download = "7s-audits-" + todayStr() + ".json"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u), 1000);
+  }
+  function workText(){
+    const na = ownAudits().length, nc = ownActions().length;
+    return `${na} audit${na===1?"":"s"} and ${nc} action${nc===1?"":"s"}`;
+  }
+  function fsay(t, err){
+    const m = document.getElementById("fMsg"); m.innerHTML = "";
+    const p = document.createElement("p"); p.textContent = t;
+    if(err){ p.className = "err"; p.setAttribute("role","alert"); }
+    m.appendChild(p); fileMenu.open = true;
+  }
+  function askInMenu(text, okLabel, fn, back){
+    const m = document.getElementById("fMsg"); m.innerHTML = ""; fileMenu.open = true;
+    const p = document.createElement("p"); p.textContent = text;
+    const w = document.createElement("div"); w.className = "btns";
+    const ok = document.createElement("button"); ok.type = "button"; ok.className = "btn btn-primary small"; ok.textContent = okLabel;
+    ok.onclick = ()=>{ m.innerHTML = ""; fn(); };
+    const no = document.createElement("button"); no.type = "button"; no.className = "btn btn-secondary sec small"; no.textContent = "Cancel";
+    no.onclick = ()=>{ m.innerHTML = ""; if(back) back.focus(); };
+    w.appendChild(ok); w.appendChild(no); m.appendChild(p); m.appendChild(w); ok.focus();
+  }
+  function snapshotData(){
+    return { audits: JSON.parse(JSON.stringify(ownAudits())), actions: JSON.parse(JSON.stringify(ownActions())), example: showingExample };
+  }
+  function restoreData(prev){
+    if(prev.example && !prev.audits.length && !prev.actions.length){
+      localStorage.removeItem(STORAGE_AUDITS); localStorage.removeItem(STORAGE_ACTIONS);
+      const ex = buildExample(); audits = ex.audits; actions = ex.actions; showingExample = true;
+      document.getElementById("exampleBar").classList.add("show");
+    } else {
+      dropExample();
+      audits = prev.audits; actions = prev.actions;
+      saveAuditsLocal(audits); saveActionsLocal(actions);
+    }
+    renderCurrent();
+  }
+  function replaceData(next, doneText){
+    const prev = snapshotData();
+    hideBar(); dropExample();
+    audits = next.audits.slice().sort((a,b)=> new Date(a.date) - new Date(b.date));
+    actions = next.actions.slice();
+    saveAuditsLocal(audits); saveActionsLocal(actions);
+    renderCurrent();
+    showBar(doneText, "Undo", ()=>restoreData(prev));
+  }
+  function connectedNote(){
+    const on = !!getWebAppUrl();
+    ["fmLoad","fmExample","fmClear"].forEach(id=>{ document.getElementById(id).disabled = on; });
+    document.getElementById("fmHelp").textContent = on
+      ? "Connected to a shared sheet. The backup saves what this device has loaded from it. Loading a backup, the example and clearing are turned off here so the shared sheet is not changed."
+      : "Your audits and actions are saved only in this browser on this device. Save a backup file to keep a copy you can move or restore.";
+  }
+  fileMenu.addEventListener("toggle", ()=>{ if(fileMenu.open) connectedNote(); else document.getElementById("fMsg").innerHTML = ""; });
+  document.addEventListener("keydown", (e)=>{
+    if(e.key === "Escape" && fileMenu.open && !pickDlg.open){ fileMenu.open = false; fileMenu.querySelector("summary").focus(); }
+  });
+  document.addEventListener("click", (e)=>{
+    if(!e.isTrusted || !e.target.isConnected) return;
+    if(fileMenu.open && !fileMenu.contains(e.target)) fileMenu.open = false;
+  }, true);
+
+  document.getElementById("fmBackup").addEventListener("click", ()=>{
+    if(!hasOwnWork()){ fsay(showingExample ? "Only the example is showing, and the example is not saved. Save an audit of your own first." : "There is nothing to back up yet."); return; }
+    backup(); fsay(`Backup downloaded: ${workText()}.`);
+  });
+  document.getElementById("fmCsv").addEventListener("click", ()=>{
+    if(exportCsv()) fsay("Audits downloaded as a CSV file. Keep the JSON backup too: only the backup can be loaded back.");
+    else fsay("There are no audits to export yet.");
+  });
+  document.getElementById("fmLoad").addEventListener("click", ()=>{ document.getElementById("fmFile").click(); });
+  document.getElementById("fmFile").addEventListener("change", (e)=>{
+    const f = e.target.files && e.target.files[0]; e.target.value = "";
+    if(!f) return;
+    const rd = new FileReader();
+    rd.addEventListener("load", ()=>{
+      let data;
+      try { data = JSON.parse(rd.result); } catch(err){ fsay("That file could not be read. Choose a backup saved from this dashboard (a .json file).", true); return; }
+      const okA = data && Array.isArray(data.audits) && data.audits.every(a=>a && typeof a.date === "string" && a.scores && typeof a.scores === "object");
+      const okC = data && (data.actions === undefined || (Array.isArray(data.actions) && data.actions.every(a=>a && typeof a.title === "string")));
+      if(!okA || !okC){ fsay("That file is not a 7S audit backup. Choose a backup saved from this dashboard.", true); return; }
+      const next = { audits: data.audits.filter(a=>!a.example), actions: (data.actions || []).filter(a=>!a.example) };
+      const text = `Backup loaded: ${next.audits.length} audit${next.audits.length===1?"":"s"} and ${next.actions.length} action${next.actions.length===1?"":"s"}.`;
+      function go(){ const mine = hasOwnWork(); if(mine) backup(); fileMenu.open = false; replaceData(next, text + (mine ? " Your previous data downloaded as a backup first." : "")); }
+      if(hasOwnWork()) askInMenu(`This replaces your ${workText()} on this device. A backup of them downloads first.`, "Load and replace", go, document.getElementById("fmLoad"));
+      else go();
+    });
+    rd.readAsText(f);
+  });
+  document.getElementById("fmExample").addEventListener("click", ()=>{
+    if(showingExample){ fsay("The example is already showing."); return; }
+    function go(){
+      const mine = hasOwnWork(), prev = snapshotData();
+      if(mine) backup();
+      fileMenu.open = false; hideBar();
+      localStorage.removeItem(STORAGE_AUDITS); localStorage.removeItem(STORAGE_ACTIONS);
+      const ex = buildExample(); audits = ex.audits; actions = ex.actions; showingExample = true;
+      document.getElementById("exampleBar").classList.add("show");
+      document.querySelector('nav.tabs button[data-view="dashboard"]').click();
+      if(mine) showBar("Example loaded. Your own audits downloaded as a backup first.", "Undo", ()=>restoreData(prev));
+      else showBar("Example loaded.");
+    }
+    if(hasOwnWork()) askInMenu(`This replaces your ${workText()} on this device with the example. A backup of them downloads first.`, "Load the example", go, document.getElementById("fmExample"));
+    else go();
+  });
+  document.getElementById("fmClear").addEventListener("click", ()=>{
+    const mine = hasOwnWork();
+    if(!mine && !showingExample){ fsay("There is nothing to clear."); return; }
+    const text = mine ? `This removes your ${workText()} from this device. A backup of them downloads first.` : "This removes the example audits and actions.";
+    askInMenu(text, "Clear all", ()=>{
+      if(mine) backup();
+      fileMenu.open = false;
+      replaceData({ audits:[], actions:[] }, mine ? "All audits and actions cleared. A backup downloaded first." : "Example cleared.");
+    }, document.getElementById("fmClear"));
+  });
+
+  // ---------- Tabs: show that the row scrolls ----------
+  const tabsNav = document.querySelector("nav.tabs");
+  function tabsFade(){ tabsNav.classList.toggle("more", tabsNav.scrollLeft + tabsNav.clientWidth < tabsNav.scrollWidth - 4); }
+  tabsNav.addEventListener("scroll", tabsFade, { passive:true });
+  window.addEventListener("resize", tabsFade);
+  tabsFade();
 
   // Initial load
   updateConnStatusBar();

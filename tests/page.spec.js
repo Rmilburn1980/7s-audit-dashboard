@@ -28,6 +28,20 @@ test('the example is shown first and is never saved', async ({ page }) => {
   await page.locator('section.view.active input[type=checkbox]:visible').first().click();
   await expect.poll(async () => (await saved(page, ACTIONS)) || []).toEqual([]);
   expect((await saved(page, AUDITS)) || []).toEqual([]);
+  // The example is still there for the next visit.
+  await reload(page);
+  await expect(page.locator('#exampleBar')).toBeVisible();
+  await tab(page, 'Audit History');
+  await expect(page.locator('#history').getByRole('button', { name: /^Delete the audit/ })).toHaveCount(3);
+});
+
+test('a cleared example stays cleared', async ({ page }) => {
+  await open(page);
+  await Promise.all([page.waitForEvent('load'), page.click('#clearExampleBtn')]);
+  await expect(page.locator('#exampleBar')).toBeHidden();
+  await reload(page);
+  await expect(page.locator('#exampleBar')).toBeHidden();
+  expect(await saved(page, AUDITS)).toEqual([]);
 });
 
 test('a full audit scores 100%, is saved and is still there after a reload', async ({ page }) => {

@@ -1003,17 +1003,25 @@ function ukDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.split("-").reverse
   const STORAGE_ACTIONS = "sevenS_actions_v1";
   const STORAGE_CONFIG = "sevenS_config_v1";
 
+  // The example is never saved. While it is all there is, nothing is stored at all:
+  // an empty list would count as a cleared dashboard, and the example would not come back.
+  function saveOwn(key, list){
+    const own = list.filter(a=>!a.example);
+    if(showingExample && !own.length && localStorage.getItem(key) === null) return;
+    localStorage.setItem(key, JSON.stringify(own));
+  }
+
   function loadAudits(){
     try { return JSON.parse(localStorage.getItem(STORAGE_AUDITS)) || []; }
     catch(e){ return []; }
   }
-  function saveAuditsLocal(list){ localStorage.setItem(STORAGE_AUDITS, JSON.stringify(list.filter(a=>!a.example))); }
+  function saveAuditsLocal(list){ saveOwn(STORAGE_AUDITS, list); }
 
   function loadActions(){
     try { return JSON.parse(localStorage.getItem(STORAGE_ACTIONS)) || []; }
     catch(e){ return []; }
   }
-  function saveActionsLocal(list){ localStorage.setItem(STORAGE_ACTIONS, JSON.stringify(list.filter(a=>!a.example))); }
+  function saveActionsLocal(list){ saveOwn(STORAGE_ACTIONS, list); }
 
   function loadConfig(){
     try { return JSON.parse(localStorage.getItem(STORAGE_CONFIG)) || {}; }

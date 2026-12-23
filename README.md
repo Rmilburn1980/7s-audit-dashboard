@@ -12,6 +12,8 @@ It is a single HTML page with no build step and no server. Data stays in your br
 
 **Optional exception.** The dashboard can be connected to a Google Sheet through a Google Apps Script URL you enter. If you do, audit entries, including auditor and owner names, are sent to that sheet. Do not connect it without your employer's approval.
 
+**Tests.** Browser tests run on every pull request in Chromium, Firefox and WebKit. To run them yourself: `npm ci`, `npx playwright install chromium`, then `npm test`.
+
 Part of my portfolio: https://rmilburn1980.github.io/
 
 The audit is decision support only. A score is not a statement that an area is safe or compliant.
